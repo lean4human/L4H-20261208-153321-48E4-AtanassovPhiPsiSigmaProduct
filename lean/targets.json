@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-153321-48E4-AtanassovPhiPsiSigmaProduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Write a = φ(n) for Euler’s totient, b = ψ(n) for the Dedekind psi function and c = σ(n) for the sum of the positive divisors of n. For every natural number n ≥ 2, abc ≥ n³ + n² − n − 1.",
+          "title": "Atanassov’s lower bound for the product of φ, ψ and σ",
+          "value": "This gives a sharp lower bound on the product itself, with equality for prime inputs."
+        },
+        "zh": {
+          "statement": "对任意自然数 n ≥ 2，令 a 为欧拉函数 φ(n)，b 为戴德金 ψ(n)，c 为 n 的正因子和 σ(n)。有 abc ≥ n³ + n² − n − 1。",
+          "title": "Atanassov 的 φ、ψ、σ 乘积下界",
+          "value": "刻画三个函数乘积的下界，素数取等号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "K. Atanassov"
+        ],
+        "locator": "§2, p. 2, introductory bound 1 (Product bound)",
+        "path": "README.md",
+        "prior_credit": "K. Atanassov, Note on φ, ψ and σ-functions. Part 6 (2013); p. 23, Theorem (1). Dimitrov cites this earlier result in §2.",
+        "revision": "923d83276beee2628258c0f0fde6c8b5f1659619",
+        "sha256": "89305b37795c8413f0852e3c4e3b26f90c91dcdaea793cdf9fff881fe5031282"
+      },
+      "state": "preparing",
+      "target_digest": "715e1a36a593c5c93bc64ddec31bed0dd822fdda1d6e1fdaad6e3c38545c23bf"
+    }
+  }
 }
