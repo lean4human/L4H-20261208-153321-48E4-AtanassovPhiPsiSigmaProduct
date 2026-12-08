@@ -24,6 +24,30 @@
           "value": "刻画三个函数乘积的下界，素数取等号。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound includes n = 2. Subtractions in the displayed bound use real arithmetic.",
+        "correspondence": {
+          "conclusion": "abc ≥ n³ + n² − n − 1.",
+          "correspondence": "Map n to its real cast N and the three arithmetic functions to a,b,c in source order. The inequality in the Lean conclusion is a * b * c ≥ N ^ 3 + N ^ 2 - N - 1.",
+          "definitions": "The product over n.primeFactors of p^(n.factorization p - 1) * (p + 1) is the prime-power definition of Dedekind psi in §1. ArithmeticFunction.sigma 1 n is the sum of divisors; Nat.totient n is Euler’s totient. Natural values are cast into the reals before forming the bound.",
+          "hypotheses": "For every natural number n ≥ 2.",
+          "reviewer": "site-review-VrJWtCnsMnZHT-HKsIoQ1piuY3n4tq72hsB9Y1eAB7E",
+          "scope": "This is the displayed bound recalled in the introduction. Its original proof is attributed to the references above.",
+          "source_statement": "Write a = φ(n) for Euler’s totient, b = ψ(n) for the Dedekind psi function and c = σ(n) for the sum of the positive divisors of n. For every natural number n ≥ 2, abc ≥ n³ + n² − n − 1."
+        },
+        "dependencies": "The product over n.primeFactors of p^(n.factorization p - 1) * (p + 1) is the prime-power definition of Dedekind psi in §1. ArithmeticFunction.sigma 1 n is the sum of divisors; Nat.totient n is Euler’s totient. Natural values are cast into the reals before forming the bound.",
+        "domains": "For every natural number n ≥ 2, Write a = φ(n) for Euler’s totient, b = ψ(n) for the Dedekind psi function and c = σ(n) for the sum of the positive divisors of n.",
+        "evidence": {
+          "audit_sha256": "c61378c7ac9536e6a84c6fd8138eea18e70e35d79d53c7cd2bc2253e7a8746bb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "02f2d6f2e1b96bae24938321f0aac9963d8285bb6e909609c42c111916a2c259"
+        },
+        "nonvacuity": "n = 2 gives a = 1, b = 3 and c = 3 and attains the lower bound.",
+        "preparer": "site-publication-923d83276beee2628258c0f0fde6c8b5f1659619",
+        "reviewer": "site-review-VrJWtCnsMnZHT-HKsIoQ1piuY3n4tq72hsB9Y1eAB7E",
+        "source_sha256": "89305b37795c8413f0852e3c4e3b26f90c91dcdaea793cdf9fff881fe5031282",
+        "target_digest": "715e1a36a593c5c93bc64ddec31bed0dd822fdda1d6e1fdaad6e3c38545c23bf"
+      },
       "source": {
         "authors": [
           "K. Atanassov"
@@ -34,7 +58,7 @@
         "revision": "923d83276beee2628258c0f0fde6c8b5f1659619",
         "sha256": "89305b37795c8413f0852e3c4e3b26f90c91dcdaea793cdf9fff881fe5031282"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "715e1a36a593c5c93bc64ddec31bed0dd822fdda1d6e1fdaad6e3c38545c23bf"
     }
   }
