@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=2 is included and gives 9=9. Every prime input gives equality; composite inputs remain in the quantified domain. n=0 and n=1 are outside the source domain. There is no division or limiting passage.",
+      "clause": "bound",
+      "conclusion": "a*b*c >= N^3+N^2-N-1 matches all three factors and the four signed terms. The right-side subtractions take place in R.",
+      "definitions": "a is Nat.totient n cast to R; b is the natural product over distinct n.primeFactors of p^(n.factorization p-1)*(p+1), then cast to R; c is ArithmeticFunction.sigma 1 n cast to R; N is n cast to R. For p in the product, the valuation is at least one, so the natural subtraction in the exponent is the source exponent minus one.",
+      "dependencies": "Only Mathlib arithmetic-function definitions, finite prime-factor products, natural powers and real coercions occur in the target. The statement assumes neither the desired result nor a source-specific auxiliary axiom.",
+      "hypotheses": "The only hypothesis is n>=2, exactly as in the recalled bound and Atanassov's theorem; no primality or squarefree restriction has been introduced.",
+      "nonvacuity": "n=2 satisfies the domain; all three functions evaluate to 1,3,3 and the inequality is an actual equality.",
+      "quantifiers": "For every n : Nat with 2 <= n; the natural-number representation covers exactly the source integers at least two.",
+      "scope_and_credit": "This is the inequality recalled by Dimitrov from K. Atanassov (2013), not a claim of a new theorem by the submitter. The source and registration preserve Atanassov and the original theorem location. Prime equality is an explanatory example, not an added formal conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "02f2d6f2e1b96bae24938321f0aac9963d8285bb6e909609c42c111916a2c259",
+  "repository": "lean4human/L4H-20261208-153321-48E4-AtanassovPhiPsiSigmaProduct",
+  "reviewer_operation": "site-review-VrJWtCnsMnZHT-HKsIoQ1piuY3n4tq72hsB9Y1eAB7E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete assigned manuscript contains the single quantified product bound, its domain and function definitions, the fixed Dimitrov edition and quoted formula, and explicit Atanassov credit. The complete assigned Lean file imports Mathlib and defines only wishpool_target_prop with that universal assertion. The sole proposal clause bound covers the entire inequality, and both the excerpt and Lean fragment occur exactly in their respective assigned strings. No equality characterization or additional result is asserted by this target. Exact UTF-8 hashes were recomputed without adding a newline.",
+  "source_digest": "89305b37795c8413f0852e3c4e3b26f90c91dcdaea793cdf9fff881fe5031282",
+  "target_id": "proposition"
+}
