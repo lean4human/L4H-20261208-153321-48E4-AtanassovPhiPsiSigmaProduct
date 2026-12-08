@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\varphi(n)\\psi(n)\\sigma(n)\\geq n^{3}+n^{2}-n-1",
+      "id": "bound",
+      "lean_fragment": "a * b * c ≥ N ^ 3 + N ^ 2 - N - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-923d83276beee2628258c0f0fde6c8b5f1659619",
+  "reading": {
+    "en": {
+      "contribution": "The requested formalization preserves the quantified domain and the explicit lower bound abc ≥ n³ + n² − n − 1.",
+      "credit": "K. Atanassov, Note on φ, ψ and σ-functions. Part 6 (2013); p. 23, Theorem (1). Dimitrov cites this earlier result in §2.",
+      "motivation": "This gives a sharp lower bound on the product itself, with equality for prime inputs.",
+      "statement": "Write a = φ(n) for Euler’s totient, b = ψ(n) for the Dedekind psi function and c = σ(n) for the sum of the positive divisors of n. For every natural number n ≥ 2, abc ≥ n³ + n² − n − 1.",
+      "title": "Atanassov’s lower bound for the product of φ, ψ and σ"
+    },
+    "zh": {
+      "contribution": "本题要求形式化原不等式的量词、算术函数及所给下界 abc ≥ n³ + n² − n − 1。",
+      "credit": "原文第 2 节将这条不等式归为前人成果。证明与归属见 K. Atanassov, Note on φ, ψ and σ-functions. Part 6 (2013)，p. 23, Theorem (1)。",
+      "motivation": "刻画三个函数乘积的下界，素数取等号。",
+      "statement": "对任意自然数 n ≥ 2，令 a 为欧拉函数 φ(n)，b 为戴德金 ψ(n)，c 为 n 的正因子和 σ(n)。有 abc ≥ n³ + n² − n − 1。",
+      "title": "Atanassov 的 φ、ψ、σ 乘积下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-153321-48E4-AtanassovPhiPsiSigmaProduct",
+  "review_scope": {
+    "boundary_cases": "The bound includes n = 2. Subtractions in the displayed bound use real arithmetic.",
+    "correspondence": {
+      "conclusion": "abc ≥ n³ + n² − n − 1.",
+      "correspondence": "Map n to its real cast N and the three arithmetic functions to a,b,c in source order. The inequality in the Lean conclusion is a * b * c ≥ N ^ 3 + N ^ 2 - N - 1.",
+      "definitions": "The product over n.primeFactors of p^(n.factorization p - 1) * (p + 1) is the prime-power definition of Dedekind psi in §1. ArithmeticFunction.sigma 1 n is the sum of divisors; Nat.totient n is Euler’s totient. Natural values are cast into the reals before forming the bound.",
+      "hypotheses": "For every natural number n ≥ 2.",
+      "reviewer": "site-review-VrJWtCnsMnZHT-HKsIoQ1piuY3n4tq72hsB9Y1eAB7E",
+      "scope": "This is the displayed bound recalled in the introduction. Its original proof is attributed to the references above.",
+      "source_statement": "Write a = φ(n) for Euler’s totient, b = ψ(n) for the Dedekind psi function and c = σ(n) for the sum of the positive divisors of n. For every natural number n ≥ 2, abc ≥ n³ + n² − n − 1."
+    },
+    "dependencies": "The product over n.primeFactors of p^(n.factorization p - 1) * (p + 1) is the prime-power definition of Dedekind psi in §1. ArithmeticFunction.sigma 1 n is the sum of divisors; Nat.totient n is Euler’s totient. Natural values are cast into the reals before forming the bound.",
+    "domains": "For every natural number n ≥ 2, Write a = φ(n) for Euler’s totient, b = ψ(n) for the Dedekind psi function and c = σ(n) for the sum of the positive divisors of n.",
+    "nonvacuity": "n = 2 gives a = 1, b = 3 and c = 3 and attains the lower bound.",
+    "preparer": "site-publication-923d83276beee2628258c0f0fde6c8b5f1659619",
+    "reviewer": "site-review-VrJWtCnsMnZHT-HKsIoQ1piuY3n4tq72hsB9Y1eAB7E",
+    "source_sha256": "89305b37795c8413f0852e3c4e3b26f90c91dcdaea793cdf9fff881fe5031282",
+    "target_digest": "715e1a36a593c5c93bc64ddec31bed0dd822fdda1d6e1fdaad6e3c38545c23bf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. Atanassov"
+    ],
+    "locator": "§2, p. 2, introductory bound 1 (Product bound)",
+    "path": "README.md",
+    "prior_credit": "K. Atanassov, Note on φ, ψ and σ-functions. Part 6 (2013); p. 23, Theorem (1). Dimitrov cites this earlier result in §2.",
+    "revision": "923d83276beee2628258c0f0fde6c8b5f1659619",
+    "sha256": "89305b37795c8413f0852e3c4e3b26f90c91dcdaea793cdf9fff881fe5031282"
+  },
+  "source_digest": "89305b37795c8413f0852e3c4e3b26f90c91dcdaea793cdf9fff881fe5031282",
+  "sources": {
+    "README.md": {
+      "sha256": "89305b37795c8413f0852e3c4e3b26f90c91dcdaea793cdf9fff881fe5031282"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 2 ≤ n →\n  let a : ℝ := Nat.totient n\n  let b : ℝ := (n.primeFactors.prod (fun p => p ^ (n.factorization p - 1) * (p + 1)) : ℕ)\n  let c : ℝ := ArithmeticFunction.sigma 1 n\n  let N : ℝ := n\n  a * b * c ≥ N ^ 3 + N ^ 2 - N - 1\n)\n",
+    "state": "preparing",
+    "target_digest": "715e1a36a593c5c93bc64ddec31bed0dd822fdda1d6e1fdaad6e3c38545c23bf"
+  },
+  "target_id": "proposition"
+}
